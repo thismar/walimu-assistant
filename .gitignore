@@ -1,0 +1,19 @@
+# Never commit: large, regenerable, or licence-restricted
+raw_docs/
+processed/
+chunked/
+embeddings/
+*.faiss
+*.chroma/
+*.pdf
+*.docx
+*.zip
+
+# Secrets
+.env
+*token*
+
+# Python / notebook noise
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
