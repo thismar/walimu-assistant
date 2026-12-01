@@ -1,0 +1,41 @@
+---
+doc_id: SBX-002
+doc_title: Mock topic: Fractions
+grade: Grade 4
+learning_area: Mathematics
+strand: Numbers
+sub_strand: Fractions
+source_version: mock-v1
+licence: Project-authored sandbox content (not curriculum, not KICD text)
+attribution: Walimu-Assistant project, sandbox test content
+corpus_profile: sandbox
+---
+
+[[PAGE 1]]
+## Specific learning outcomes
+By the end of this topic, the learner should be able to:
+a) name the numerator and denominator of a fraction
+b) show a fraction, with a denominator up to 12, as part of a whole or part of a group
+c) tell proper, improper and mixed fractions apart
+d) change an improper fraction to a mixed fraction and back
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum
+
+[[PAGE 2]]
+## Suggested learning experiences
+- In groups, fold paper strips into equal parts and shade fractions.
+- In pairs, share a set of 12 counters into equal groups and name each share as a fraction.
+- Use circle cut-outs to show why 7/4 is the same as 1 and 3/4.
+
+## Key inquiry questions
+1. Where do we use fractions at home or in school?
+2. How can we show the same fraction in different ways?
+
+## Worked example
+Improper to mixed: 7/4 means 7 quarters. Four quarters make 1 whole, leaving 3 quarters, so 7/4 = 1 3/4.
+Mixed to improper: 2 1/3 is 2 wholes plus 1 third. Each whole is 3/3, so 2 wholes = 6/3, and 6/3 + 1/3 = 7/3.
+
+## Assessment
+Ask learners to draw and label three fractions and convert two examples. Use a rubric for accuracy and explanation.
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum

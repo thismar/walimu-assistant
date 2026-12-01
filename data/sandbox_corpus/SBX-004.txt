@@ -1,0 +1,40 @@
+---
+doc_id: SBX-004
+doc_title: Mock topic: Plane figures
+grade: Grade 4
+learning_area: Mathematics
+strand: Geometry
+sub_strand: Plane figures
+source_version: mock-v1
+licence: Project-authored sandbox content (not curriculum, not KICD text)
+attribution: Walimu-Assistant project, sandbox test content
+corpus_profile: sandbox
+---
+
+[[PAGE 1]]
+## Specific learning outcomes
+By the end of this topic, the learner should be able to:
+a) identify rectangles, squares, triangles and circles in the environment
+b) sketch these shapes using objects as guides
+c) find lines of symmetry by folding
+d) make a pattern using squares, rectangles and triangles
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum
+
+[[PAGE 2]]
+## Suggested learning experiences
+- Go on a classroom shape walk and list objects that match each shape.
+- Fold paper cut-outs to find where the shape matches itself on both sides.
+- Use shape cut-outs to make a border pattern for a class poster.
+
+## Key inquiry questions
+1. What makes one shape different from another?
+2. How can we make a pattern from shapes?
+
+## Worked example
+A square has 4 lines of symmetry. A rectangle that is not a square has 2. A circle has too many lines of symmetry to count, because any line through its centre works.
+
+## Assessment
+Learners sort 8 cut-outs by shape, fold two of them to show symmetry, and describe their pattern aloud.
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum

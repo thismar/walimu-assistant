@@ -1,0 +1,39 @@
+---
+doc_id: SBX-005
+doc_title: Mock topic: Data
+grade: Grade 4
+learning_area: Mathematics
+strand: Data Handling
+sub_strand: Data
+source_version: mock-v1
+licence: Project-authored sandbox content (not curriculum, not KICD text)
+attribution: Walimu-Assistant project, sandbox test content
+corpus_profile: sandbox
+---
+
+[[PAGE 1]]
+## Specific learning outcomes
+By the end of this topic, the learner should be able to:
+a) collect data on up to 10 items from the school environment
+b) draw a table and record the data in it
+c) read the table and say what it shows
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum
+
+[[PAGE 2]]
+## Suggested learning experiences
+- Count the fruits on a class display table and record them with tally marks.
+- Draw a two-column table in an exercise book and fill it in as a group.
+- Ask a partner two questions about the table and answer them.
+
+## Key inquiry questions
+1. Why do we record data in a table?
+2. What can a table tell us at a glance?
+
+## Worked example
+A class counts 10 fruits: mango 4, banana 3, orange 2, pawpaw 1. The table shows that mango is the most common fruit and pawpaw the least. The counts add up to 10, which matches the number of fruits collected.
+
+## Assessment
+Check that the table has headings, the counts match the items, and the learner can read at least two facts from it.
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum

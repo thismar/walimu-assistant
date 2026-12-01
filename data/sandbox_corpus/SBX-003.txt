@@ -1,0 +1,40 @@
+---
+doc_id: SBX-003
+doc_title: Mock topic: Area
+grade: Grade 4
+learning_area: Mathematics
+strand: Measurement
+sub_strand: Area
+source_version: mock-v1
+licence: Project-authored sandbox content (not curriculum, not KICD text)
+attribution: Walimu-Assistant project, sandbox test content
+corpus_profile: sandbox
+---
+
+[[PAGE 1]]
+## Specific learning outcomes
+By the end of this topic, the learner should be able to:
+a) compare two surfaces by placing one on the other
+b) find the area of a square or rectangle by counting unit squares
+c) find the area of a square or rectangle by multiplying the number of rows by the number of columns
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum
+
+[[PAGE 2]]
+## Suggested learning experiences
+- In pairs, cover a desk top with square paper cut-outs and count them.
+- In groups, find the area of a tiled floor plan drawn on grid paper.
+- Compare the area of a book cover and an exercise book cover directly.
+
+## Key inquiry questions
+1. How can we tell which surface is bigger?
+2. Why does multiplying rows by columns give the area?
+
+## Worked example
+A rectangle has 4 rows of unit squares with 6 squares in each row. Area = 4 x 6 = 24 square units.
+A square with 5 rows and 5 columns has area 5 x 5 = 25 square units.
+
+## Assessment
+Give learners three grid shapes to find the area of, and observe whether they count or multiply and can explain why.
+
+Walimu Sandbox Mock Corpus | project-authored test content, not curriculum
