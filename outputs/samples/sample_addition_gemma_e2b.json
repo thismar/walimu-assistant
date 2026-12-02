@@ -1,12 +1,17 @@
 {
-  "status": "generated",
+  "status": "needs_review",
   "profile": "sandbox",
   "evidence": "ok",
   "warnings": [],
   "checks": {
-    "errors": [],
+    "errors": [
+      "malformed citations (use S1, S2, ...): ['S1a', 'S1b']"
+    ],
     "warnings": [
-      "phase timings add up to 27 minutes, lesson is 35; check by eye"
+      "no citation or 'Suggested pedagogical addition' label in: ## 3. Specific learning outcomes",
+      "no citation or 'Suggested pedagogical addition' label in: ## 4. Key inquiry question",
+      "no citation or 'Suggested pedagogical addition' label in: ## 9. Differentiation and inclusion",
+      "review notice not repeated under the Sources heading"
     ]
   },
   "sources": [
