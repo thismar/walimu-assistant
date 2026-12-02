@@ -6,6 +6,8 @@ THIRD_PARTY_OK_FOR_PRODUCTION = False   # flip only after written permission cov
 OFFICIAL_CLAIM = re.compile(
     r"officially approved|guaranteed CBC|KICD[- ]approved|approved by KICD|CBC[- ]compliant", re.I)
 MIN_WORDS = 120
+TOTAL_ROW = re.compile(r"^\s*\|?\s*[*_]*total\b", re.I)
+CHECKED_SECTIONS = [HEADINGS[i] for i in (2, 3, 6, 7, 8)]   # sections that carry curriculum claims
 
 
 # ---------------- backends: each is callable(prompt) -> {"text","model","backend","latency_s"} ----------------
@@ -105,6 +107,9 @@ def check_output(text, duration, profile, sources, evidence):
     body = text.replace(banner, "")
     allowed = {s["tag"] for s in sources}
     used = {f"S{n}" for n in re.findall(r"\bS(\d+)\b", body)}
+    malformed = sorted(set(re.findall(r"\bS\d+[A-Za-z]+\b", body)))
+    if malformed:
+        errors.append(f"malformed citations (use S1, S2, ...): {malformed}")
     if used - allowed:
         errors.append(f"cites unknown sources: {sorted(used - allowed)}")
     if evidence == "ok" and not used:
@@ -113,13 +118,21 @@ def check_output(text, duration, profile, sources, evidence):
         errors.append("claims official approval or CBC compliance")
     sec = _sections(text).get(HEADINGS[5], "")
     nums = re.findall(r"(\d+)\s*(?:minutes|mins|min)\b",
-                      "\n".join(l for l in sec.splitlines() if "total" not in l.lower()), re.I)
+                      "\n".join(l for l in sec.splitlines() if not TOTAL_ROW.match(l)), re.I)
     if not nums:
         warnings.append("no timings found in the lesson phases")
     elif sum(map(int, nums)) != duration:
         warnings.append(f"phase timings add up to {sum(map(int, nums))} minutes, lesson is {duration}; check by eye")
     if evidence == "weak" and "suggested pedagogical addition" not in text.lower():
         warnings.append("evidence is weak but nothing is labelled 'Suggested pedagogical addition'")
+    secs = _sections(text)
+    for h in CHECKED_SECTIONS:
+        b = secs.get(h)
+        if b is not None and not re.search(r"\bS\d+\b", b) and "suggested pedagogical addition" not in b.lower():
+            warnings.append(f"no citation or 'Suggested pedagogical addition' label in: {h}")
+    last = secs.get(HEADINGS[10])
+    if last is not None and banner not in last:
+        warnings.append("review notice not repeated under the Sources heading")
     if len(text.split()) < MIN_WORDS:
         warnings.append(f"very short output ({len(text.split())} words); may be truncated")
     return {"errors": errors, "warnings": warnings}
