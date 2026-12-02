@@ -17,3 +17,7 @@ embeddings/
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
+
+# Allow project-generated sandbox sample exports (never real or restricted documents)
+!outputs/samples/sample_*.docx
+!outputs/samples/sample_*.pdf
