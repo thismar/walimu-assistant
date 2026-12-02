@@ -3,6 +3,7 @@ import re
 from indexer import retrieve
 from chunker import count_tokens
 
+REFUSE_SCORE = 0.60       # provisional: below this the best match is treated as no evidence (calibrate on real data)
 WEAK_SCORE = 0.65          # provisional; retune on real curriculum data (Phase 5)
 MAX_FREE = 800
 DOC_TYPES = {"lesson_plan"}
@@ -75,7 +76,7 @@ def retrieve_context(col, clean, profile, register_df=None, k=4):
     query = " ".join(x for x in [clean["topic"], clean["sub_strand"], clean["strand"], clean["outcomes"]] if x)
     where = {"$and": [{"grade": clean["grade"]}, {"learning_area": clean["learning_area"]}]}
     hits, dropped = retrieve(col, query, k, profile, register_df, where=where)
-    if not hits:
+    if not hits or hits[0]["score"] < REFUSE_SCORE:
         level = "none"
     elif hits[0]["score"] < WEAK_SCORE:
         level = "weak"
@@ -136,7 +137,7 @@ def prepare(req, col, profile, register_df=None, k=4, max_context_tokens=2000):
         warnings.append(f"{len(dropped)} retrieved chunk(s) removed by the licence gate")
     if level == "none":
         return {**empty, "status": "no_evidence", "request": clean, "warnings": warnings,
-                "errors": ["No curriculum content found for this grade and learning area. "
+                "errors": ["No curriculum content close enough to this topic was found for this grade and learning area. "
                            "Check the entries, or add approved source documents."]}
     if level == "weak":
         warnings.append("Weak curriculum evidence: the generated plan will be labelled as suggestions only.")
