@@ -1,0 +1,77 @@
+{
+  "status": "generated",
+  "profile": "sandbox",
+  "evidence": "ok",
+  "warnings": [],
+  "checks": {
+    "errors": [],
+    "warnings": [
+      "phase timings add up to 27 minutes, lesson is 35; check by eye"
+    ]
+  },
+  "sources": [
+    {
+      "tag": "S1",
+      "chunk_id": "SBX-001-p1-specific-learning-outcomes-0",
+      "doc_id": "SBX-001",
+      "doc_title": "Mock topic: Addition",
+      "page": 1,
+      "section": "Specific learning outcomes",
+      "score": 0.8597,
+      "licence": "Project-authored sandbox content (not curriculum, not KICD text)",
+      "attribution": "Walimu-Assistant project, sandbox test content"
+    },
+    {
+      "tag": "S2",
+      "chunk_id": "SBX-001-p2-suggested-learning-experiences-0",
+      "doc_id": "SBX-001",
+      "doc_title": "Mock topic: Addition",
+      "page": 2,
+      "section": "Suggested learning experiences",
+      "score": 0.7599,
+      "licence": "Project-authored sandbox content (not curriculum, not KICD text)",
+      "attribution": "Walimu-Assistant project, sandbox test content"
+    },
+    {
+      "tag": "S3",
+      "chunk_id": "SBX-001-p2-assessment-0",
+      "doc_id": "SBX-001",
+      "doc_title": "Mock topic: Addition",
+      "page": 2,
+      "section": "Assessment",
+      "score": 0.7056,
+      "licence": "Project-authored sandbox content (not curriculum, not KICD text)",
+      "attribution": "Walimu-Assistant project, sandbox test content"
+    },
+    {
+      "tag": "S4",
+      "chunk_id": "SBX-001-p2-worked-example-0",
+      "doc_id": "SBX-001",
+      "doc_title": "Mock topic: Addition",
+      "page": 2,
+      "section": "Worked example",
+      "score": 0.6983,
+      "licence": "Project-authored sandbox content (not curriculum, not KICD text)",
+      "attribution": "Walimu-Assistant project, sandbox test content"
+    }
+  ],
+  "request": {
+    "grade": "Grade 4",
+    "learning_area": "Mathematics",
+    "duration_minutes": 35,
+    "doc_type": "lesson_plan",
+    "topic": "Adding 4-digit numbers with regrouping",
+    "strand": "Numbers",
+    "sub_strand": "Addition",
+    "outcomes": "add two 4-digit numbers with regrouping",
+    "learner_context": "Class of 40, mixed ability, one learner with low vision",
+    "resources": "place value cards, chart paper",
+    "extra_instructions": "Use a shop context."
+  },
+  "backend": {
+    "backend": "gemma-local",
+    "model": "google/gemma-4-E2B-it",
+    "latency_s": 104.4
+  },
+  "generated_at": "2026-12-02T10:13:31"
+}
