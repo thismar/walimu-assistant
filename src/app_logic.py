@@ -41,7 +41,7 @@ def _checks_md(res):
         out.append(f"- **Check failed:** {e}")
     for w in list(res.get("warnings", [])) + list(c["warnings"]):
         out.append(f"- {w}")
-    if res.get("evidence") == "weak":
+    if res.get("evidence") == "weak" and not any("eak" in w and "evidence" in w for w in res.get("warnings", [])):
         out.append("- Weak curriculum evidence: treat the whole plan as suggestions.")
     return "\n".join(out) if out else "- All automatic checks passed. A teacher must still review the plan."
 
