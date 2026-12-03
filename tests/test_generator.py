@@ -62,5 +62,5 @@ def run(ctx):
         ("repair: malformed-only plan becomes clean", only_a["checks"]["errors"] == [] and len(only_a["raw_errors"]) == 1),
         ("repair: clean plan needs no repair", res["repairs"] == [] and res["raw_errors"] == []),
         ("leak: echoed instruction removed from final text", "Label every curriculum-related" not in r_leak["text"]),
-        ("leak: checker warns about it", any("repeated an instruction" in w for w in r_leak["warnings"])),
+        ("leak: checker warns about it", any("repeated an instruction" in w for w in r_leak["checks"]["warnings"])),
     ]

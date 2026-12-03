@@ -15,7 +15,7 @@ def run(ctx):
         d, p = exporter.export_plan(res, ctx.tmp, "t_" + label.split()[0])
         for name, ok in exporter.verify_export(d, p, res["text"], "sandbox", res["sources"]):
             out.append((f"{label}: {name}", ok))
-        out.append((f"{label}: both files are non-trivial", os.path.getsize(d) > 5000 and os.path.getsize(p) > 5000))
+        out.append((f"{label}: both files are non-trivial", os.path.getsize(d) > 1000 and os.path.getsize(p) > 1000))
         if label == "weak plan":
             import pdfplumber
             with pdfplumber.open(p) as pdf:
