@@ -1,17 +1,12 @@
 {
-  "status": "needs_review",
+  "status": "generated",
   "profile": "sandbox",
   "evidence": "ok",
   "warnings": [],
   "checks": {
-    "errors": [
-      "malformed citations (use S1, S2, ...): ['S1a', 'S1b']"
-    ],
+    "errors": [],
     "warnings": [
-      "no citation or 'Suggested pedagogical addition' label in: ## 3. Specific learning outcomes",
-      "no citation or 'Suggested pedagogical addition' label in: ## 4. Key inquiry question",
-      "no citation or 'Suggested pedagogical addition' label in: ## 9. Differentiation and inclusion",
-      "review notice not repeated under the Sources heading"
+      "phase timings add up to 27 minutes, lesson is 35; check by eye"
     ]
   },
   "sources": [
@@ -76,7 +71,7 @@
   "backend": {
     "backend": "gemma-local",
     "model": "google/gemma-4-E2B-it",
-    "latency_s": 104.4
+    "latency_s": 98.7
   },
-  "generated_at": "2026-12-02T10:13:31"
+  "generated_at": "2026-12-03T19:09:38"
 }

@@ -33,37 +33,36 @@ Place value cards, chart paper.
 
 ## 7. Teacher and learner activities
 **Introduction (5 mins):**
-*   **Teacher Activity:** Introduce the shop context (e.g., buying items costing 4-digit amounts). Review place value concepts briefly using place value cards.
-*   **Learner Activity:** Participate in the discussion, identify place values on the cards.
+*   **Teacher Activity:** Introduce the shop context (e.g., buying items costing 4-digit amounts). Review place value concepts using place value cards.
+*   **Learner Activity:** Participate in the review, identifying the place values on the cards.
 
 **Development (18 mins):**
-*   **Teacher Activity:** Model the process of adding two 4-digit numbers with regrouping on the chart paper, explicitly showing the regrouping steps (ones, tens, hundreds, thousands). Use a worked example similar to S4 (e.g., 2,345 + 1,678). Ensure clear demonstration for the learner with low vision.
-*   **Learner Activity:** Observe the teacher's demonstration. Work in small groups to build 4-digit numbers with place value cards and combine them on a place value chart (S2). Practice adding numbers step-by-step with teacher guidance.
+*   **Teacher Activity:** Model the process of adding two 4-digit numbers with regrouping, explicitly showing the steps (ones, tens, hundreds, thousands) as demonstrated in the worked example (S4). Use the chart paper to write the steps clearly. Address the learner with low vision by ensuring clear visual presentation of the steps and using tactile aids (place value cards).
+*   **Learner Activity:** Work in small groups to build 4-digit numbers with place value cards and combine them on a place value chart (S2). Practice the addition steps guided by the teacher.
 
 **Consolidation (8 mins):**
-*   **Teacher Activity:** Instruct learners to work in pairs to calculate the total cost of items in a pretend shop using the numbers they have built or provided. Encourage them to check their totals by estimating the sum (S2).
-*   **Learner Activity:** Work in pairs to calculate totals. Practice estimating the sum of their calculated totals.
+*   **Teacher Activity:** Instruct learners to work in pairs to calculate the total cost of items in a pretend shop using the numbers they have built. Encourage them to check their totals by estimating the sum (S2).
+*   **Learner Activity:** Work in pairs to calculate totals and compare their results with an estimate.
 
 **Conclusion (4 mins):**
-*   **Teacher Activity:** Lead a quick class review of the steps involved in regrouping. Assign a short written task (e.g., one addition story from daily life) to be swapped with a partner for solving (S2).
-*   **Learner Activity:** Participate in the review. Prepare their written task for partner exchange.
+*   **Teacher Activity:** Lead a quick oral recap of the steps involved in regrouping addition. Assign a short written task (e.g., a simple addition problem) for individual completion.
+*   **Learner Activity:** Participate in the recap and complete the exit task.
 
 ## 8. Assessment and evidence of learning
-*   **Observation:** Observe learners during the development phase to check whether they regroup correctly and explain each step (S3).
-*   **Written Task:** Collect and review the short written tasks assigned during the conclusion phase to check understanding of the addition process.
-*   **Checklist:** Use a checklist during group work to monitor correct application of regrouping.
+*   **Observation:** Observe learners during the development phase to check whether they regroup correctly and if they can explain each step of the addition process (S3).
+*   **Written Task:** Use short written tasks to assess the ability to perform the addition accurately (S3).
+*   **Checklist:** Use a checklist during group work to monitor the correct application of regrouping steps.
 
 ## 9. Differentiation and inclusion
-*   **Mixed Ability:** Grouping learners for guided practice ensures that those needing more support receive direct modeling, while more proficient learners can take on roles as peer helpers during the group activities.
-*   **Learner with Low Vision:** Ensure that all visual aids (place value cards, chart paper) are clearly contrasted. The teacher must provide verbal explanations for every visual step, and the learner should be seated in a position that allows clear viewing of the board and materials.
+*   **Mixed Ability:** Grouping learners for guided practice (Development phase) allows stronger learners to assist peers, while the teacher provides targeted support for those struggling with regrouping.
+*   **Learner with Low Vision:** Ensure all visual aids (place value cards, chart paper) are large, high contrast, and clearly organized. Provide tactile manipulation of the cards where possible. Ensure the teacher verbally explains every step clearly.
 
 ## 10. Reflection
 (To be completed by the teacher after the lesson)
-*   Were the timings appropriate for the activities?
-*   Was the shop context engaging for all learners?
-*   Were the regrouping steps clearly understood by the majority of the class?
-*   How effective was the support provided to the learner with low vision?
-*   What adjustments need to be made for the next lesson?
+*   Which parts of the regrouping process did the learners grasp easily?
+*   Were the shop context and place value cards effective in engaging the learners?
+*   How effective was the differentiation strategy for the learner with low vision?
+*   What adjustments are needed for the next lesson?
 
 ## 11. Sources and review notice
 [S1] (doc SBX-001, page 1, section: Specific learning outcomes)
@@ -71,7 +70,4 @@ Place value cards, chart paper.
 [S3] (doc SBX-001, page 2, section: Assessment)
 [S4] (doc SBX-001, page 2, section: Worked example)
 
-Source: doc SBX-001, page 1, section: Specific learning outcomes
-Source: doc SBX-001, page 2, section: Suggested learning experiences
-Source: doc SBX-001, page 2, section: Assessment
-Source: doc SBX-001, page 2, section: Worked example
+Source: doc SBX-001, page 1, 2.

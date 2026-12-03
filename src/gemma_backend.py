@@ -4,8 +4,6 @@ import time
 
 def local_gemma_backend(model, processor, model_id, max_new_tokens=1600):
     import torch
-    if not hasattr(model, "generate"):
-        raise TypeError(f"{type(model).__name__} cannot generate text; pass the Gemma model, not the embedding model")
 
     def call(prompt):
         messages = [
