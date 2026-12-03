@@ -104,7 +104,7 @@ def assemble_context(hits, max_tokens=2000):
 def build_prompt(clean, context, level, profile):
     banner = BANNERS[profile]
     weak = ("\nEVIDENCE IS WEAK: the excerpts may not match this topic. Label every curriculum-related "
-            "statement as a suggested pedagogical addition and say so near the top of the document.\n"
+            "statement as a suggested pedagogical addition. A weak-evidence notice is added automatically.\n"
             if level == "weak" else "")
     request = "\n".join([
         f"Grade: {clean['grade']}", f"Learning area: {clean['learning_area']}",
