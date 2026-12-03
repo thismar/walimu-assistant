@@ -120,7 +120,7 @@ def build_prompt(clean, context, level, profile):
             f"{weak}\n"
             f"Start the document with this line exactly:\n{banner}\n\n"
             f"Then use these headings exactly, in this order:\n" + "\n".join(HEADINGS) + "\n\n"
-            f"End sections 3, 4, 7, 8 and 9 with a 'Basis:' line, as described in the rules.\n"
+            f"End sections 3, 4, 7, 8 and 9 with a 'Basis:' line, as described in the rules. Cite excerpts only by their exact tag, such as (S1); never add letters or digits to a tag (no S1a, no S42).\n"
             f"Under the last heading, list each excerpt tag you used once, with its doc id and page. "
             f"The very last line of your answer must be exactly:\n{banner}")
     return {"system": SYSTEM_PROMPT, "user": user}

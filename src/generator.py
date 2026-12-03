@@ -144,6 +144,23 @@ def check_output(text, duration, profile, sources, evidence):
 
 
 # ---------------- orchestration ----------------
+MALFORMED_CITE = re.compile(r"\bS(\d+)[A-Za-z]+\b")
+
+
+def repair_output(text, profile):
+    # Safe, deterministic fixes only. Unknown tags (for example S42) are NOT repaired; they stay errors.
+    repairs = []
+    n = len(MALFORMED_CITE.findall(text))
+    if n:
+        text = MALFORMED_CITE.sub(r"S\1", text)
+        repairs.append(f"{n} malformed citation(s) such as S1a were rewritten to the base tag")
+    lines = [l for l in text.splitlines() if l.strip()]
+    if not lines or lines[0].strip(" *_>#") != BANNERS[profile]:
+        text = BANNERS[profile] + "\n\n" + text.lstrip("\n")
+        repairs.append("the required banner line was missing at the start and was added")
+    return text, repairs
+
+
 def generate_lesson_plan(prep, backend, profile):
     if prep["status"] != "ready":
         return {"status": prep["status"], "errors": prep["errors"], "text": None}
@@ -153,12 +170,15 @@ def generate_lesson_plan(prep, backend, profile):
     if BANNERS[profile] not in prep["prompt"]["user"]:
         raise ValueError("profile does not match the prepared prompt")
     out = backend(prep["prompt"])
-    checks = check_output(out["text"], prep["request"]["duration_minutes"], profile,
+    raw_checks = check_output(out["text"], prep["request"]["duration_minutes"], profile,
+                              prep["sources"], prep["evidence"])
+    fixed, repairs = repair_output(out["text"], profile)
+    checks = check_output(fixed, prep["request"]["duration_minutes"], profile,
                           prep["sources"], prep["evidence"])
     return {"status": "needs_review" if checks["errors"] else "generated",
-            "text": finalize(out["text"], prep["sources"], profile, prep["evidence"]), "raw_text": out["text"],
+            "text": finalize(fixed, prep["sources"], profile, prep["evidence"]), "raw_text": out["text"], "repairs": repairs, "raw_errors": raw_checks["errors"],
             "checks": checks, "sources": prep["sources"],
-            "evidence": prep["evidence"], "warnings": prep["warnings"], "request": prep["request"],
+            "evidence": prep["evidence"], "warnings": prep["warnings"] + repairs, "request": prep["request"],
             "backend": {k: out[k] for k in ("backend", "model", "latency_s")},
             "profile": profile, "generated_at": dt.datetime.now().isoformat(timespec="seconds")}
 
