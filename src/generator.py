@@ -6,6 +6,11 @@ THIRD_PARTY_OK_FOR_PRODUCTION = False   # flip only after written permission cov
 OFFICIAL_CLAIM = re.compile(
     r"officially approved|guaranteed CBC|KICD[- ]approved|approved by KICD|CBC[- ]compliant", re.I)
 MIN_WORDS = 120
+LEAK = re.compile(r"label every curriculum-related|may not match this topic|weak-evidence notice", re.I)
+WEAK_NOTICE = ("**NOTICE: The curriculum excerpts match this topic only weakly. Treat everything below as "
+               "suggestions and check it against the official curriculum.**")
+TOTAL_ROW = re.compile(r"^\s*\|?\s*[*_]*total\b", re.I)
+CHECKED_SECTIONS = [HEADINGS[i] for i in (2, 3, 6, 7, 8)]   # sections that carry curriculum claims
 
 
 # ---------------- backends: each is callable(prompt) -> {"text","model","backend","latency_s"} ----------------
@@ -105,6 +110,9 @@ def check_output(text, duration, profile, sources, evidence):
     body = text.replace(banner, "")
     allowed = {s["tag"] for s in sources}
     used = {f"S{n}" for n in re.findall(r"\bS(\d+)\b", body)}
+    malformed = sorted(set(re.findall(r"\bS\d+[A-Za-z]+\b", body)))
+    if malformed:
+        errors.append(f"malformed citations (use S1, S2, ...): {malformed}")
     if used - allowed:
         errors.append(f"cites unknown sources: {sorted(used - allowed)}")
     if evidence == "ok" and not used:
@@ -113,13 +121,23 @@ def check_output(text, duration, profile, sources, evidence):
         errors.append("claims official approval or CBC compliance")
     sec = _sections(text).get(HEADINGS[5], "")
     nums = re.findall(r"(\d+)\s*(?:minutes|mins|min)\b",
-                      "\n".join(l for l in sec.splitlines() if "total" not in l.lower()), re.I)
+                      "\n".join(l for l in sec.splitlines() if not TOTAL_ROW.match(l)), re.I)
     if not nums:
         warnings.append("no timings found in the lesson phases")
     elif sum(map(int, nums)) != duration:
         warnings.append(f"phase timings add up to {sum(map(int, nums))} minutes, lesson is {duration}; check by eye")
+    if LEAK.search(body):
+        warnings.append("the model repeated an instruction inside the plan; the line was removed from the final text")
     if evidence == "weak" and "suggested pedagogical addition" not in text.lower():
         warnings.append("evidence is weak but nothing is labelled 'Suggested pedagogical addition'")
+    secs = _sections(text)
+    for h in CHECKED_SECTIONS:
+        b = secs.get(h)
+        if b is not None and not re.search(r"\bS\d+\b", b) and "suggested pedagogical addition" not in b.lower():
+            warnings.append(f"no citation or 'Suggested pedagogical addition' label in: {h}")
+    last = secs.get(HEADINGS[10])
+    if last is not None and banner not in last:
+        warnings.append("review notice not repeated under the Sources heading")
     if len(text.split()) < MIN_WORDS:
         warnings.append(f"very short output ({len(text.split())} words); may be truncated")
     return {"errors": errors, "warnings": warnings}
@@ -138,7 +156,8 @@ def generate_lesson_plan(prep, backend, profile):
     checks = check_output(out["text"], prep["request"]["duration_minutes"], profile,
                           prep["sources"], prep["evidence"])
     return {"status": "needs_review" if checks["errors"] else "generated",
-            "text": out["text"], "checks": checks, "sources": prep["sources"],
+            "text": finalize(out["text"], prep["sources"], profile, prep["evidence"]), "raw_text": out["text"],
+            "checks": checks, "sources": prep["sources"],
             "evidence": prep["evidence"], "warnings": prep["warnings"], "request": prep["request"],
             "backend": {k: out[k] for k in ("backend", "model", "latency_s")},
             "profile": profile, "generated_at": dt.datetime.now().isoformat(timespec="seconds")}
@@ -157,3 +176,27 @@ def save_result(result, out_dir, name, repo_dir=None):
     with open(js, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
     return md, js
+
+
+def finalize(text, sources, profile, evidence=None):
+    # Replace the model's Sources section with one built from retrieval metadata, so references,
+    # licence and attribution can never be wrong or missing. Everything before it is untouched.
+    text = "\n".join(l for l in text.splitlines() if not LEAK.search(l))     # drop echoed instructions
+    if evidence == "weak":                                                  # fixed notice, written by code
+        parts = text.split("\n")
+        first = next((i for i, l in enumerate(parts) if l.strip()), 0)
+        parts[first + 1:first + 1] = ["", WEAK_NOTICE]
+        text = "\n".join(parts)
+    h = HEADINGS[10]
+    m = re.search(r"^\s*" + re.escape(h) + r"\s*$", text, re.M)
+    if not m:
+        raise ValueError("cannot finalize: Sources heading missing")
+    cited = {f"S{n}" for n in re.findall(r"\bS(\d+)\b", text[:m.start()])}
+    lines = ["", "Curriculum excerpts retrieved for this draft:"]
+    for s_ in sources:
+        status = "cited in the plan" if s_["tag"] in cited else "retrieved, not cited"
+        lines.append(f"- {s_['tag']} ({status}): {s_['doc_title']} [{s_['doc_id']}], page {s_['page']}, "
+                     f"section: {s_['section']}. Licence: {s_['licence']}. Attribution: {s_['attribution']}.")
+    lines += ["", "Content not supported by an excerpt is labelled 'Suggested pedagogical addition'.",
+              "A teacher must review this draft before use.", "", BANNERS[profile]]
+    return text[:m.end()] + "\n".join(lines) + "\n"
