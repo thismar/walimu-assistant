@@ -151,7 +151,8 @@ def generate_lesson_plan(prep, backend, profile):
     checks = check_output(out["text"], prep["request"]["duration_minutes"], profile,
                           prep["sources"], prep["evidence"])
     return {"status": "needs_review" if checks["errors"] else "generated",
-            "text": out["text"], "checks": checks, "sources": prep["sources"],
+            "text": finalize(out["text"], prep["sources"], profile), "raw_text": out["text"],
+            "checks": checks, "sources": prep["sources"],
             "evidence": prep["evidence"], "warnings": prep["warnings"], "request": prep["request"],
             "backend": {k: out[k] for k in ("backend", "model", "latency_s")},
             "profile": profile, "generated_at": dt.datetime.now().isoformat(timespec="seconds")}
@@ -170,3 +171,21 @@ def save_result(result, out_dir, name, repo_dir=None):
     with open(js, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
     return md, js
+
+
+def finalize(text, sources, profile):
+    # Replace the model's Sources section with one built from retrieval metadata, so references,
+    # licence and attribution can never be wrong or missing. Everything before it is untouched.
+    h = HEADINGS[10]
+    m = re.search(r"^\s*" + re.escape(h) + r"\s*$", text, re.M)
+    if not m:
+        raise ValueError("cannot finalize: Sources heading missing")
+    cited = {f"S{n}" for n in re.findall(r"\bS(\d+)\b", text[:m.start()])}
+    lines = ["", "Curriculum excerpts retrieved for this draft:"]
+    for s_ in sources:
+        status = "cited in the plan" if s_["tag"] in cited else "retrieved, not cited"
+        lines.append(f"- {s_['tag']} ({status}): {s_['doc_title']} [{s_['doc_id']}], page {s_['page']}, "
+                     f"section: {s_['section']}. Licence: {s_['licence']}. Attribution: {s_['attribution']}.")
+    lines += ["", "Content not supported by an excerpt is labelled 'Suggested pedagogical addition'.",
+              "A teacher must review this draft before use.", "", BANNERS[profile]]
+    return text[:m.end()] + "\n".join(lines) + "\n"
