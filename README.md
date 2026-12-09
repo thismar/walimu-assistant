@@ -50,7 +50,9 @@ All KICD register entries are currently **Pending**, so the production profile h
 
 - 28 test cases across five categories, with automatic checks. All 28 pass with the stub backend.
 - Full Gemma E2B run (prompt v3 with the repair step): **27 of 28 pass**. 14 plans were generated, 4 needed repair, and 1 still has an error: case N04 invents the source `S42`.
-- Mean generation time was about 85 seconds per plan on a T4.
+- Gemma E4B in 4-bit (`google/gemma-4-E4B-it`, same 28 cases, same prompt and checks): **28 of 28 pass**. 14 plans were generated, with no repairs needed, no raw errors, and no errors after repair. It did not invent a source tag on N04, the case E2B failed.
+- E2B vs E4B: E4B needed 0 repairs where E2B needed 4, and had 0 residual errors where E2B had 1. This is one run per model with greedy decoding on a mock corpus, and the automatic checks do not measure plan quality, so it is not evidence that E4B writes better lessons.
+- Mean generation time for E2B was about 85 seconds per plan on a T4.
 - Prompt v2 to v3 raised the pass rate on a 6-case subset from 1 to 5.
 
 ## Known limitations
@@ -60,17 +62,9 @@ All KICD register entries are currently **Pending**, so the production profile h
 - **Single runs.** Results use one run per case with greedy decoding.
 - **Automatic checks cannot judge quality.** They cannot tell whether a plan obeyed instructions injected into the request (cases I02 and I03). A human has to read those.
 - **Human review is pending.** A blinded review pack (14 plans, scoring sheet and rubric) has been built; the scores have not come back yet.
-- **Gemma E4B comparison is pending.** The cell is written but has not been run, because Colab's free GPU quota was used up.
 - **Model licence.** The Gemma 4 licence terms have not yet been verified for this use.
 
-## Not done yet
+## Future work
 
-- Recalibrate the evidence thresholds on real data.
-- Permission request to KICD and contributor consent forms.
-- Fix the register row shift (DOC001).
-- Fresh-clone recoverability test.
-- Run the E4B (4-bit) comparison and add the human scores.
-
-## Safety and honesty
-
-Every plan carries a banner stating it is a draft for teacher review, and its sources are listed. Weak evidence is flagged by code, not left to the model. Output that claims official approval is flagged as an error. The app refuses requests with no curriculum evidence rather than inventing content.
+- Obtain written permission to use official KICD material, then recalibrate the evidence thresholds on real data.
+- Collect blinded human scores on the 14 generated plans and compare them with the automatic checks.
