@@ -63,7 +63,9 @@ With E2B the remaining error is case N04, where the model invents the source `S4
 ## Licence and terms
 - Gemma is used under Google's Gemma terms. **The Gemma 4 licence text has not yet been verified for this use** (to be done before any use beyond this sandbox).
 - bge-small-en-v1.5 and Chroma are used under their own licences.
-- Code licence: **[choose one, e.g. MIT, and add a LICENSE file]**
+- Code Licence : MIT
 
 ## Contact
-**[your name, institution, email]**
+Martex Moraa,
+University of Embu,
+moraa.martex@embuni.ac.ke
